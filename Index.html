@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Manage - Gestion Avicole Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ÉCRAN DE BIENVENUE -->
+    <div id="ecran-bienvenue" class="ecran active">
+        <div class="bienvenue-container">
+            <div class="logo">🐔</div>
+            <h1>CHICKEN MANAGE</h1>
+            <p class="sous-titre">Gestion Avicole Intelligente</p>
+            
+            <div class="separateur"></div>
+            
+            <div class="features">
+                <div class="feature">Gestion complète des tours</div>
+                <div class="feature">Calcul automatique des prix de revient</div>
+                <div class="feature">Contrôle des bénéfices et pertes</div>
+                <div class="feature">Alertes aux âges clés</div>
+                <div class="feature">Gestion des dépenses et mortalités</div>
+                <div class="feature">Rapports financiers détaillés</div>
+            </div>
+            
+            <button class="btn-principal" onclick="commencerMaintenant()">
+                COMMENCER MAINTENANT
+            </button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN DE CONNEXION -->
+    <div id="ecran-connexion" class="ecran">
+        <div class="header">
+            <button class="btn-retour" onclick="afficherEcran('ecran-bienvenue')">◀ RETOUR</button>
+            <h2>CONNEXION</h2>
+        </div>
+        
+        <div class="contenu">
+            <div class="formulaire-container">
+                <h2>Connexion</h2>
+                <form id="form-connexion">
+                    <div class="champ-groupe">
+                        <label>Email:</label>
+                        <input type="email" id="email-connexion" required placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="champ-groupe">
+                        <label>Mot de passe:</label>
+                        <input type="password" id="motdepasse-connexion" required placeholder="••••••••">
+                    </div>
+                    
+                    <button type="submit" class="btn-principal">SE CONNECTER</button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p>Pas encore de compte ?</p>
+                    <button class="btn-secondaire" onclick="afficherEcranInscription()">
+                        Créer un compte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉCRAN D'INSCRIPTION -->
+    <div id="ecran-inscription" class="ecran">
+        <div class="header">
+            <button class="btn-retour" onclick="afficherEcranConnexion()">◀ RETOUR</button>
+            <h2>INSCRIPTION</h2>
+        </div>
+        
+        <div class="contenu">
+            <div class="formulaire-container">
+                <h2>Créer votre compte éleveur</h2>
+                <p class="sous-titre">Renseignez vos informations pour commencer</p>
+                
+                <form id="form-inscription">
+                    <div class="champ-groupe">
+                        <label>Nom complet:</label>
+                        <input type="text" id="nom" required placeholder="Votre nom">
+                    </div>
+                    
+                    <div class="champ-groupe">
+                        <label>Prénom:</label>
+                        <input type="text" id="prenom" required placeholder="Votre prénom">
+                    </div>
+
+                    <div class="champ-groupe">
+                        <label>Email:</label>
+                        <input type="email" id="email" required placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="champ-groupe">
+                        <label>Mot de passe:</label>
+                        <input type="password" id="motdepasse" required minlength="6" placeholder="••••••••">
+                    </div>
+                    
+                    <div class="champ-groupe">
+                        <label>Budget de départ (FCFA):</label>
+                        <input type="number" id="budget" required min="1000" placeholder="100000">
+                    </div>
+
+                    <div class="champ-groupe">
+                        <label>Nom de l'élevage:</label>
+                        <input type="text" id="elevage-nom" required placeholder="Mon Élevage">
+                    </div>
+
+                    <div class="champ-groupe">
+                        <label>Localisation:</label>
+                        <input type="text" id="localisation" placeholder="Ville, Pays">
+                    </div>
+                    
+                    <button type="submit" class="btn-principal">CREER MON COMPTE</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉCRAN PRINCIPAL -->
+    <div id="ecran-principal" class="ecran">
+        <div class="header">
+            <h2>CHICKEN MANAGE</h2>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button class="btn-parametres" onclick="ouvrirParametres()" title="Paramètres">⚙️</button>
+                <button class="btn-secondaire" onclick="deconnecter()" title="Déconnexion">🚪</button>
+            </div>
+        </div>
+        
+        <div class="contenu">
+            <div class="carte" id="message-bienvenue">
+                <h3 id="salutation">Bonjour !</h3>
+                <p>Tableau de bord complet de votre élevage</p>
+            </div>
+
+            <h3 class="section-titre">TABLEAU DE BORD</h3>
+            <div class="stats-grid-compact" id="stats-container">
+                <!-- Les stats seront injectées ici par JavaScript -->
+            </div>
+
+            <h3 class="section-titre">MODULES PRINCIPAUX</h3>
+            <div class="modules-grid">
+                <div class="module-card green" onclick="ouvrirGestionTours()">
+                    <h4>TOURS D'ELEVAGE</h4>
+                    <p>Gestion complète des cycles</p>
+                </div>
+                
+                <div class="module-card light-green" onclick="ouvrirGestionVentes()">
+                    <h4>VENTES</h4>
+                    <p>Enregistrement et suivi</p>
+                </div>
+                
+                <div class="module-card orange" onclick="ouvrirGestionDepenses()">
+                    <h4>DEPENSES</h4>
+                    <p>Contrôle des coûts</p>
+                </div>
+
+                <div class="module-card red" onclick="ouvrirGestionMortalites()">
+                    <h4>MORTALITÉS</h4>
+                    <p>Gestion des pertes</p>
+                </div>
+                
+                <div class="module-card blue" onclick="ouvrirRapports()">
+                    <h4>RAPPORTS</h4>
+                    <p>Analyses détaillées</p>
+                </div>
+            </div>
+
+            <h3 class="section-titre">ACTIONS RAPIDES</h3>
+            <div class="actions-grid">
+                <button class="btn-action" onclick="creerNouveauTour()">
+                    <div style="font-size: 18px; margin-bottom: 5px;">🐔</div>
+                    NOUVEAU TOUR
+                </button>
+                <button class="btn-action" onclick="creerNouvelleVente()">
+                    <div style="font-size: 18px; margin-bottom: 5px;">💰</div>
+                    NOUVELLE VENTE
+                </button>
+                <button class="btn-action" onclick="creerNouvelleDepense()">
+                    <div style="font-size: 18px; margin-bottom: 5px;">📊</div>
+                    NOUVELLE DÉPENSE
+                </button>
+                <button class="btn-action" onclick="declarerMortalite()">
+                    <div style="font-size: 18px; margin-bottom: 5px;">💀</div>
+                    DÉCLARER MORT
+                </button>
+            </div>
+
+            <h3 class="section-titre">ALERTES ÂGES CLÉS</h3>
+            <div class="liste-container" id="alertes-ages-container">
+                <!-- Alertes dynamiques -->
+            </div>
+
+            <div class="footer">
+                <button class="btn-secondaire" onclick="exporterDonnees()" style="margin-bottom: 15px;">
+                    📥 EXPORTER LES DONNÉES
+                </button>
+                <button class="btn-danger" onclick="quitterApplication()" style="margin-bottom: 10px;">
+                    🚪 QUITTER L'APPLICATION
+                </button>
+                <p class="version">Chicken Manage v3.0 - Gestion Avicole Intelligente</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GESTION TOURS -->
+    <div id="ecran-tours" class="ecran">
+        <div class="header">
+            <button class="btn-retour" onclick="afficherEcranPrincipal()">◀ RETOUR</button>
+            <h2>GESTION DES TOURS</h2>
+        </div>
+        
+        <div class="contenu">
+            <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                <button class="btn-principal" onclick="creerNouveauTour()" style="flex: 2;">
+                    + NOUVEAU TOUR D'ÉLEVAGE
+                </button>
+            </div>
+
+            <div class="navigation-tours">
+                <button class="nav-tour active" onclick="changerOngletTours('tous')">
+                    <span class="nav-icon">📋</span>
+                    TOUS LES TOURS
+                </button>
+                <button class="nav-tour" onclick="changerOngletTours('actifs')">
+                    <span class="nav-icon">🐔</span>
+                    TOURS ACTIFS
+                </button>
+                <button class="nav-tour" onclick="changerOngletTours('termines')">
+                    <span class="nav-icon">✅</span>
+                    TOURS TERMINÉS
+                </button>
+            </div>
+
+            <div class="tab-content active" id="tab-tours-tous">
+                <div class="liste-container" id="liste-tours-tous"></div>
+            </div>
+
+            <div class="tab-content" id="tab-tours-actifs">
+                <div class="liste-container" id="liste-tours-actifs"></div>
+            </div>
+
+            <div class="tab-content" id="tab-tours-termines">
+                <div class="liste-container" id="liste-tours-termines"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GESTION VENTES -->
+    <div id="ecran-ventes" class="ecran">
+        <div class="header">
+            <button class="btn-retour" onclick="afficherEcranPrincipal()">◀ RETOUR</button>
+            <h2>GESTION DES VENTES</h2>
+        </div>
+        
+        <div class="contenu">
+            <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                <button class="btn-principal" onclick="creerNouvelleVente()" style="flex: 2;">
+                    + NOUVELLE VENTE
+                </button>
+                <button class="btn-secondaire" onclick="exporterVentes()" style="flex: 1;">
+                    📊 EXPORTER
+                </button>
+            </div>
+
+            <div class="liste-container" id="liste-ventes"></div>
+        </div>
+    </div>
+
+    <!-- GESTION DÉPENSES -->
+    <div id="ecran-depenses" class="ecran">
+        <div class="header">
+            <button class="btn-retour" onclick="afficherEcranPrincipal()">◀ RETOUR</button>
+            <h2>GESTION DES DÉPENSES</h2>
+        </div>
+        
+        <div class="contenu">
+            <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                <button class="btn-principal" onclick="creerNouvelleDepense()" style="flex: 2;">
+                    + NOUVELLE DÉPENSE
+                </button>
+                <button class="btn-secondaire" onclick="exporterDepenses()" style="flex: 1;">
+                    📊 EXPORTER
+                </button>
+            </div>
+
+            <div class="stats-grid-compact" style="margin-bottom: 20px;">
+                <div class="stat-card">
+                    <div class="stat-titre">DÉPENSES TOTALES</div>
+                    <div class="stat-valeur" style="color: var(--accent-red);" id="depenses-totales">0 F</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-titre">DÉPENSES MOYENNES</div>
+                    <div class="stat-valeur" style="color: var(--accent-orange);" id="depenses-moyennes">0 F</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-titre">DÉPENSE MAX</div>
+                    <div class="stat-valeur" style="color: var(--accent-purple);" id="depense-max">0 F</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-titre">NOMBRE DE DÉPENSES</div>
+                    <div class="stat-valeur" style="color: var(--whatsapp-dark-green);" id="nombre-depenses">0</div>
+                </div>
+            </div>
+
+            <div class="liste-container" id="liste-depenses"></div>
+        </div>
+    </div>
+
+    <!-- GESTION MORTALITÉS -->
+    <div id="ecran-mortalites" class="ecran">
+        <div class="header">
+            <button class="btn-retour" onclick="afficherEcranPrincipal()">◀ RETOUR</button>
+            <h2>GESTION DES MORTALITÉS</h2>
+        </div>
+        
+        <div class="contenu">
+            <button class="btn-principal" onclick="declarerMortalite()">+ DÉCLARER MORTALITÉ</button>
+            
+            <div class="stats-grid-compact" style="margin-bottom: 20px;">
+                <div class="stat-card">
+                    <div class="stat-titre">MORTS TOTALES</div>
+                    <div class="stat-valeur" style="color: var(--accent-red);" id="morts-totales">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-titre">PERTES FINANCIÈRES</div>
+                    <div class="stat-valeur" style="color: var(--accent-orange);" id="pertes-financieres">0 F</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-titre">TAUX MORTALITÉ</div>
+                    <div class="stat-valeur" style="color: var(--accent-purple);" id="taux-mortalite">0%</div>
+                </div>
+            </div>
+
+            <div class="liste-container" id="liste-mortalites"></div>
+        </div>
+    </div>
+
+    <!-- RAPPORTS -->
+    <div id="ecran-rapports" class="ecran">
+        <div class="header">
+            <button class="btn-retour" onclick="afficherEcranPrincipal()">◀ RETOUR</button>
+            <h2>RAPPORTS DÉTAILLÉS</h2>
+        </div>
+        
+        <div class="contenu">
+            <div class="rapports-grid">
+                <button class="rapport-card" onclick="genererRapportFinancier()">
+                    <div class="rapport-icon">📊</div>
+                    <div class="rapport-titre">RAPPORT FINANCIER</div>
+                    <div class="rapport-desc">Bilan complet revenus/dépenses</div>
+                </button>
+                <button class="rapport-card" onclick="genererRapportTours()">
+                    <div class="rapport-icon">🐔</div>
+                    <div class="rapport-titre">PERFORMANCE TOURS</div>
+                    <div class="rapport-desc">Analyse des cycles d'élevage</div>
+                </button>
+                <button class="rapport-card" onclick="genererRapportVentes()">
+                    <div class="rapport-icon">💰</div>
+                    <div class="rapport-titre">ANALYSE VENTES</div>
+                    <div class="rapport-desc">Performance commerciale</div>
+                </button>
+                <button class="rapport-card" onclick="genererRapportDepenses()">
+                    <div class="rapport-icon">📉</div>
+                    <div class="rapport-titre">ANALYSE DÉPENSES</div>
+                    <div class="rapport-desc">Optimisation des coûts</div>
+                </button>
+            </div>
+
+            <div id="contenu-rapport">
+                <div class="carte">
+                    <h3 style="text-align: center; color: var(--whatsapp-dark-green); margin-bottom: 20px;">
+                        Sélectionnez un type de rapport
+                    </h3>
+                    <p style="text-align: center; color: var(--whatsapp-grey);">
+                        Choisissez un rapport dans les options ci-dessus pour afficher les analyses détaillées
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARAMÈTRES AVANCÉS -->
+    <div id="ecran-parametres" class="ecran">
+        <div class="header">
+            <button class="btn-retour" onclick="afficherEcranPrincipal()">◀ RETOUR</button>
+            <h2>PARAMÈTRES AVANCÉS</h2>
+        </div>
+        
+        <div class="contenu">
+            <div class="formulaire-container">
+                <h3 style="color: var(--whatsapp-dark-green); margin-bottom: 25px; text-align: center;">Configuration de l'Application</h3>
+                
+                <div class="champ-groupe">
+                    <label>Nom de l'éleveur:</label>
+                    <input type="text" id="param-nom" placeholder="Votre nom">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Nom de l'élevage:</label>
+                    <input type="text" id="param-elevage" placeholder="Nom de votre élevage">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Devise:</label>
+                    <select id="param-devise">
+                        <option value="FCFA">Franc CFA (FCFA)</option>
+                        <option value="EUR">Euro (€)</option>
+                        <option value="USD">Dollar US ($)</option>
+                    </select>
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Format de date:</label>
+                    <select id="param-date-format">
+                        <option value="fr-FR">JJ/MM/AAAA</option>
+                        <option value="en-US">MM/DD/AAAA</option>
+                    </select>
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Seuil d'alerte bénéfice (%):</label>
+                    <input type="number" id="param-seuil-benefice" min="0" max="100" value="10">
+                    <small>Alarme si bénéfice inférieur à ce pourcentage</small>
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Bloquer ventes à perte:</label>
+                    <select id="param-bloquer-ventes-perte">
+                        <option value="true">OUI - Empêcher les ventes à perte</option>
+                        <option value="false">NON - Autoriser les ventes à perte</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondaire" onclick="reinitialiserParametres()">
+                        RÉINITIALISER
+                    </button>
+                    <button type="button" class="btn-principal" onclick="sauvegarderParametres()">
+                        SAUVEGARDER
+                    </button>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+                    <h4 style="color: var(--accent-blue); margin-bottom: 15px;">Gestion des Données</h4>
+                    <button class="btn-secondaire" onclick="sauvegarderManuellement()" style="width: 100%; margin-bottom: 10px;">
+                        💾 SAUVEGARDER MANUELLEMENT
+                    </button>
+                    <button class="btn-secondaire" onclick="exporterSauvegarde()" style="width: 100%; margin-bottom: 10px;">
+                        📥 EXPORTER SAUVEGARDE
+                    </button>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+                    <h4 style="color: var(--accent-orange); margin-bottom: 15px;">Maintenance</h4>
+                    <button class="btn-secondaire" onclick="optimiserDonnees()" style="width: 100%; margin-bottom: 10px;">
+                        🔧 OPTIMISER DONNÉES
+                    </button>
+                    <button class="btn-secondaire" onclick="verifierIntegrite()" style="width: 100%; margin-bottom: 20px;">
+                        🔍 VÉRIFIER INTÉGRITÉ
+                    </button>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+                    <h4 style="color: var(--accent-red); margin-bottom: 15px;">Zone de danger</h4>
+                    <button class="btn-danger" onclick="supprimerToutesDonnees()" style="width: 100%; margin-bottom: 10px;">
+                        🗑️ SUPPRIMER TOUTES LES DONNÉES
+                    </button>
+                    <button class="btn-danger" onclick="reinitialiserApplication()" style="width: 100%;">
+                        🔄 RÉINITIALISER L'APPLICATION
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+
+    <!-- Modal Nouveau Tour -->
+    <div id="modal-tour" class="modal">
+        <div class="modal-content">
+            <h3>Nouveau Tour d'Élevage</h3>
+            <form id="form-tour">
+                <div class="champ-groupe">
+                    <label>Nom du tour:</label>
+                    <input type="text" id="tour-nom" required placeholder="Ex: Tour Mars 2024">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Nombre de poussins:</label>
+                    <input type="number" id="tour-poussins" required min="1" placeholder="100">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Coût d'achat par poussin (FCFA):</label>
+                    <input type="number" id="tour-cout-poussin" required min="1" placeholder="500">
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Poulailler/Emplacement:</label>
+                    <select id="tour-poulailler" required>
+                        <option value="">Sélectionnez un poulailler</option>
+                        <option value="poulailler-a">Poulailler A</option>
+                        <option value="poulailler-b">Poulailler B</option>
+                        <option value="poulailler-c">Poulailler C</option>
+                        <option value="poulailler-d">Poulailler D</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="champ-groupe" id="tour-autre-poulailler" style="display: none;">
+                    <label>Nom du poulailler:</label>
+                    <input type="text" id="tour-nom-poulailler" placeholder="Entrez le nom du poulailler">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Date de début:</label>
+                    <input type="date" id="tour-date-debut" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Notes supplémentaires:</label>
+                    <textarea id="tour-notes" placeholder="Informations complémentaires..." rows="3"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondaire" onclick="fermerModal('modal-tour')">
+                        ANNULER
+                    </button>
+                    <button type="submit" class="btn-principal">
+                        CRÉER LE TOUR
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Détails Vente -->
+    <div id="modal-details-vente" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 id="details-vente-titre">Détails de la Vente</h3>
+                <button class="btn-close" onclick="fermerModal('modal-details-vente')">×</button>
+            </div>
+            <div id="details-vente-contenu">
+                <!-- Contenu dynamique -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nouvelle Vente -->
+    <div id="modal-vente" class="modal">
+        <div class="modal-content">
+            <h3>Nouvelle Vente</h3>
+            <form id="form-vente">
+                <div class="champ-groupe">
+                    <label>Tour d'élevage:</label>
+                    <select id="vente-tour" required>
+                        <option value="">Sélectionnez un tour</option>
+                    </select>
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Quantité de poulets:</label>
+                    <input type="number" id="vente-quantite" required min="1" placeholder="50">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Prix unitaire (FCFA):</label>
+                    <input type="number" id="vente-prix-unitaire" required min="1" placeholder="2500">
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Nom du vendeur:</label>
+                    <input type="text" id="vente-vendeur" required placeholder="Nom de la personne qui vend">
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Nom de l'acheteur:</label>
+                    <input type="text" id="vente-acheteur" required placeholder="Nom du client">
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Contact acheteur:</label>
+                    <input type="text" id="vente-contact" placeholder="Téléphone ou email">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Date de vente:</label>
+                    <input type="date" id="vente-date" required>
+                </div>
+
+                <div class="info-prix">
+                    <div>Prix de revient estimé: <span id="prix-revient-info">--</span></div>
+                    <div>Bénéfice prévisionnel: <span id="benefice-previsionnel" class="info-montant">--</span></div>
+                </div>
+
+                <div class="alerte-vente" id="alerte-vente-perte" style="display: none;">
+                    ⚠️ Attention: Cette vente semble générer une perte!
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondaire" onclick="fermerModal('modal-vente')">
+                        ANNULER
+                    </button>
+                    <button type="submit" class="btn-principal" id="btn-confirmer-vente">
+                        CONFIRMER LA VENTE
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nouvelle Dépense -->
+    <div id="modal-depense" class="modal">
+        <div class="modal-content">
+            <h3>Nouvelle Dépense</h3>
+            <form id="form-depense">
+                <div class="champ-groupe">
+                    <label>Type de dépense:</label>
+                    <select id="depense-type" required>
+                        <option value="">Sélectionnez un type</option>
+                        <option value="alimentation">Alimentation</option>
+                        <option value="sante">Santé/Vétérinaire</option>
+                        <option value="equipement">Équipement</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="transport">Transport</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Tour concerné:</label>
+                    <select id="depense-tour">
+                        <option value="">Dépense générale (non liée à un tour)</option>
+                    </select>
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Description:</label>
+                    <input type="text" id="depense-description" required placeholder="Détails de la dépense">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Montant (FCFA):</label>
+                    <input type="number" id="depense-montant" required min="1" placeholder="10000">
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Fournisseur:</label>
+                    <input type="text" id="depense-fournisseur" placeholder="Nom du fournisseur">
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Date:</label>
+                    <input type="date" id="depense-date" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Notes:</label>
+                    <textarea id="depense-notes" placeholder="Informations complémentaires..." rows="2"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondaire" onclick="fermerModal('modal-depense')">
+                        ANNULER
+                    </button>
+                    <button type="submit" class="btn-principal">
+                        ENREGISTRER
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Détails Dépense -->
+    <div id="modal-details-depense" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 id="details-depense-titre">Détails de la Dépense</h3>
+                <button class="btn-close" onclick="fermerModal('modal-details-depense')">×</button>
+            </div>
+            <div id="details-depense-contenu">
+                <!-- Contenu dynamique -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Mortalité -->
+    <div id="modal-mortalite" class="modal">
+        <div class="modal-content">
+            <h3>Déclaration de Mortalité</h3>
+            <form id="form-mortalite">
+                <div class="champ-groupe">
+                    <label>Tour concerné:</label>
+                    <select id="mortalite-tour" required>
+                        <option value="">Sélectionnez un tour</option>
+                    </select>
+                </div>
+                
+                <div class="champ-groupe">
+                    <label>Nombre de poulets morts:</label>
+                    <input type="number" id="mortalite-quantite" required min="1" placeholder="5">
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Cause de la mortalité:</label>
+                    <select id="mortalite-cause" required>
+                        <option value="">Sélectionnez une cause</option>
+                        <option value="maladie">Maladie</option>
+                        <option value="stress">Stress</option>
+                        <option value="accident">Accident</option>
+                        <option value="predateur">Prédateur</option>
+                        <option value="chaleur">Excès de chaleur</option>
+                        <option value="froid">Excès de froid</option>
+                        <option value="autre">Autre cause</option>
+                    </select>
+                </div>
+
+                <div class="champ-groupe" id="mortalite-autre-cause" style="display: none;">
+                    <label>Précisez la cause:</label>
+                    <input type="text" id="mortalite-cause-autre" placeholder="Décrivez la cause">
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Date:</label>
+                    <input type="date" id="mortalite-date" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label>Actions entreprises:</label>
+                    <textarea id="mortalite-actions" placeholder="Mesures prises pour éviter la répétition..." rows="3"></textarea>
+                </div>
+
+                <div class="info-prix">
+                    <div>Prix de revient actuel: <span id="mortalite-prix-revient">--</span></div>
+                    <div>Perte financière estimée: <span id="mortalite-perte-totale" class="info-montant perte">--</span></div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondaire" onclick="fermerModal('modal-mortalite')">
+                        ANNULER
+                    </button>
+                    <button type="submit" class="btn-principal">
+                        DÉCLARER
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Confirmation -->
+    <div id="modal-confirmation" class="modal">
+        <div class="modal-content">
+            <h3>Confirmation</h3>
+            <p id="message-confirmation">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondaire" onclick="fermerModal('modal-confirmation')">
+                    ANNULER
+                </button>
+                <button type="button" class="btn-principal" id="btn-confirmer-action">
+                    CONFIRMER
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Détails Tour -->
+    <div id="modal-details-tour" class="modal">
+        <div class="modal-content">
+            <h3 id="details-tour-titre">Détails du Tour</h3>
+            <div id="details-tour-contenu">
+                <!-- Contenu dynamique -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-principal" onclick="fermerModal('modal-details-tour')">
+                    FERMER
+                </button>
+            </div>
+        </div>
+    </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+  
+  <!-- 2. Votre code applicatif (ENSUITE) -->
+  <script src="script.js"></script>
+</body>
+</html>
